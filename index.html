@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="box__wrapper">
+        <div class="container">
+            <div class="box__input">
+                <div class="text__content">
+                    <div class="line"></div>
+                    <div class="text">Text</div>
+                </div>
+                <div class="caption_inp">Full name</div>
+                <div class="style_input">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" placeholder="e.g. John Doe">
+                </div>
+            </div>
+
+            <div class="box__input">
+                <div class="text__content">
+                    <div class="line"></div>
+                    <div class="text">Calendar</div>
+                </div>
+                <div class="caption_inp">Start date</div>
+                <div class="style_input">
+                    <input type="date" value="YYYY-MM-DD">
+                </div>
+            </div>
+
+            <div class="box__input">
+                <div class="text__content">
+                    <div class="line"></div>
+                    <div class="text">Phone number</div>
+                </div>
+                <div class="caption_inp">Phone number</div>
+                <div class="style_input">
+                    <div class="flag-select">
+                        <span id="currentFlag" style="font-size: 18px;">🇺🇸</span>
+                        <select id="countryCode">
+                            <option value="+1" data-flag="🇺🇸">+1</option>
+                            <option value="+84" data-flag="🇻🇳">+84</option>
+                            <option value="+44" data-flag="🇬🇧">+44</option>
+                        </select>
+                    </div>
+                    <input type="tel" placeholder="111-222-3333">
+                </div>
+            </div>
+
+            <div class="box__input">
+                <div class="text__content">
+                    <div class="line"></div>
+                    <div class="text">Multi-select</div>
+                </div>
+                <div class="caption_inp">Users</div>
+                <div class="style_input" style="flex-wrap: wrap; gap: 10px;">
+                    <div class="chip-container" id="userList">
+                        <div class="user-chip">
+                            <img src="https://ui-avatars.com/api/?name=JD&background=033E39&color=fff" alt="">
+                            <span>john@doe.com</span>
+                            <i class="fa-solid fa-xmark remove-btn" onclick="this.parentElement.remove()"></i>
+                        </div>
+                    </div>
+                    <input type="text" id="userInput" placeholder="Add user..." style="min-width: 150px;">
+                </div>
+            </div>
+
+            <div class="box__input">
+                <div class="text__content">
+                    <div class="line"></div>
+                    <div class="text">Credit card</div>
+                </div>
+                <div class="caption_inp">Card Number</div>
+                <div class="style_input">
+                    <i id="cardIcon" class="fa-solid fa-credit-card card-type-icon"></i>
+                    <input type="text" id="cardInput" placeholder="1111-2222-3333-4444" maxlength="19">
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="box__input">
+                <div class="text__content">
+                    <div class="line"></div>
+                    <div class="text">Link</div>
+                </div>
+                <div class="caption_inp">Website</div>
+                <div class="style_input">
+                    <span style="color: #88a; font-size: 14px; flex: none;">https://</span>
+                    <input type="text" placeholder="example.com">
+                    <i class="fa-solid fa-link"></i>
+                </div>
+            </div>
+
+            <div class="box__input">
+                <div class="text__content">
+                    <div class="line"></div>
+                    <div class="text">Currency</div>
+                </div>
+                <div class="caption_inp">Amount</div>
+                <div class="style_input">
+                    <select id="currencyType" style="min-width: 70px;">
+                        <option value="$">USD</option>
+                        <option value="₫">VND</option>
+                        <option value="€">EUR</option>
+                    </select>
+                    <span id="currencySymbol" style="font-weight: 700; color: rgb(3, 62, 57); flex: none; margin-left: 5px;">$</span>
+                    <input type="number" placeholder="0.00">
+                </div>
+            </div>
+
+            <div class="box__input">
+                <div class="text__content">
+                    <div class="line"></div>
+                    <div class="text">Password</div>
+                </div>
+                <div class="caption_inp">Password</div>
+                <div class="style_input">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="passField" placeholder="••••••••••••">
+                    <i id="eyeIcon" class="fa-regular fa-eye eye-btn" onclick="togglePassword()"></i>
+                </div>
+            </div>
+
+            <div class="box__input">
+                <div class="text__content">
+                    <div class="line"></div>
+                    <div class="text">Search</div>
+                </div>
+                <div class="caption_inp" style="color: rgb(205, 226, 226);">Search items</div>
+                <div class="style_input">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" placeholder="Search for anything...">
+                </div>
+            </div>
+
+            <div class="box__input">
+                <div class="text__content">
+                    <div class="line"></div>
+                    <div class="text">Text area</div>
+                </div>
+                <div class="caption_inp">Label</div>
+                <div class="style_input">
+                    <textarea placeholder="Tell your story..."></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const field = document.getElementById('passField');
+            const icon = document.getElementById('eyeIcon');
+            if (field.type === 'password') {
+                field.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                field.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        }
+
+        const countrySelect = document.getElementById('countryCode');
+        const flagSpan = document.getElementById('currentFlag');
+        countrySelect.addEventListener('change', (e) => {
+            const selectedOption = e.target.options[e.target.selectedIndex];
+            flagSpan.textContent = selectedOption.getAttribute('data-flag');
+        });
+
+        const userInput = document.getElementById('userInput');
+        const userList = document.getElementById('userList');
+        userInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && userInput.value.trim() !== '') {
+                const email = userInput.value.trim();
+                const chip = document.createElement('div');
+                chip.className = 'user-chip';
+                chip.innerHTML = `
+                    <img src="https://ui-avatars.com/api/?name=${email[0]}&background=033E39&color=fff" alt="">
+                    <span>${email}</span>
+                    <i class="fa-solid fa-xmark remove-btn"></i>
+                `;
+                chip.querySelector('.remove-btn').onclick = () => chip.remove();
+                userList.appendChild(chip);
+                userInput.value = '';
+            }
+        });
+
+        const cardInput = document.getElementById('cardInput');
+        const cardIcon = document.getElementById('cardIcon');
+        cardInput.addEventListener('input', (e) => {
+            let val = e.target.value.replace(/\D/g, '');
+            let formatted = val.match(/.{1,4}/g)?.join('-') || '';
+            e.target.value = formatted;
+
+            if (val.startsWith('4')) {
+                cardIcon.className = 'fa-brands fa-cc-visa card-type-icon';
+            } else if (val.startsWith('5')) {
+                cardIcon.className = 'fa-brands fa-cc-mastercard card-type-icon';
+            } else {
+                cardIcon.className = 'fa-solid fa-credit-card card-type-icon';
+            }
+        });
+
+        const currencyType = document.getElementById('currencyType');
+        const currencySymbol = document.getElementById('currencySymbol');
+        currencyType.addEventListener('change', (e) => {
+            currencySymbol.textContent = e.target.value;
+        });
+    </script>
+</body>
+</html>
